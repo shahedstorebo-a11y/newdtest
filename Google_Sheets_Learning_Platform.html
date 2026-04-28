@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Sheets Complete Guide - Premium Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2F5DA8;
+            --primary-green: #2E9E58;
+            --primary-red: #E94B2C;
+            --primary-orange: #F5A623;
+            --primary-yellow: #F2C94C;
+            --dark-text: #2B2B2B;
+            --medium-gray: #6B7280;
+            --light-gray: #D1D5DB;
+            --white-bg: #FFFFFF;
+            --dark-navy: #1f2a3a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f5ff 50%, #f9f5f0 100%);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ━━━━━ STICKY NAV ━━━━━ */
+        .navbar {
+            display: none;
+        }
+
+        /* ━━━━━ HERO SECTION ━━━━━ */
+        .hero {
+            background: linear-gradient(135deg, #2F5DA8 0%, #1e3a8a 50%, #2E9E58 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(20px, 20px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.2em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 900;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* ━━━━━ TOC SECTION ━━━━━ */
+        .toc-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .toc-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .toc-title {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #e8f0ff 0%, #f0f8ff 100%);
+            border: 1px solid rgba(47, 93, 168, 0.2);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .toc-item:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(47, 93, 168, 0.3);
+        }
+
+        .toc-num {
+            background: var(--primary-blue);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9em;
+            flex-shrink: 0;
+        }
+
+        .toc-item:hover .toc-num {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ━━━━━ CONTENT WRAPPER ━━━━━ */
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ━━━━━ SECTION ━━━━━ */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section.sec-green {
+            border-left-color: var(--primary-green);
+        }
+
+        .section.sec-red {
+            border-left-color: var(--primary-red);
+        }
+
+        .section.sec-orange {
+            border-left-color: var(--primary-orange);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .section-num {
+            background: var(--primary-blue);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(47, 93, 168, 0.3);
+        }
+
+        .section.sec-green .section-num {
+            background: var(--primary-green);
+            box-shadow: 0 4px 15px rgba(46, 158, 88, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .section.sec-green .section-title {
+            color: var(--primary-green);
+        }
+
+        .section-desc {
+            font-size: 0.95em;
+            color: var(--medium-gray);
+            margin-top: 5px;
+        }
+
+        .section-intro {
+            font-size: 1em;
+            color: var(--dark-text);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        /* ━━━━━ CARDS ━━━━━ */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-blue);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 2.2em;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.1em;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.9em;
+            color: var(--dark-text);
+            line-height: 1.7;
+        }
+
+        /* ━━━━━ INFO BOXES ━━━━━ */
+        .info-box {
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin: 25px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            border-left: 5px solid;
+        }
+
+        .info-box.tip {
+            background: linear-gradient(135deg, rgba(46, 158, 88, 0.08) 0%, rgba(46, 158, 88, 0.04) 100%);
+            border-left-color: var(--primary-green);
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, rgba(233, 75, 44, 0.08) 0%, rgba(233, 75, 44, 0.04) 100%);
+            border-left-color: var(--primary-red);
+        }
+
+        .info-box.important {
+            background: linear-gradient(135deg, rgba(47, 93, 168, 0.08) 0%, rgba(47, 93, 168, 0.04) 100%);
+            border-left-color: var(--primary-blue);
+        }
+
+        .info-icon {
+            font-size: 1.8em;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-content strong {
+            display: block;
+            color: var(--dark-text);
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .info-content p {
+            font-size: 0.9em;
+            color: var(--dark-text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ━━━━━ CODE BOX ━━━━━ */
+        .code-box {
+            background: #0d1117;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .code-box code {
+            font-family: 'Courier New', monospace;
+            color: #79c0ff;
+            font-size: 0.9em;
+            line-height: 1.8;
+            display: block;
+        }
+
+        /* ━━━━━ TABLES ━━━━━ */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .data-table thead {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .data-table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--dark-text);
+            font-size: 0.9em;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(47, 93, 168, 0.05);
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* ━━━━━ PRACTICE FILES SECTION ━━━━━ */
+        .practice-section {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, #2d3e50 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 60px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .practice-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(46, 158, 88, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .practice-header {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .practice-badge {
+            display: inline-block;
+            background: var(--primary-green);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .practice-header h2 {
+            font-size: 2.2em;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .practice-header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .download-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            color: var(--dark-text);
+            position: relative;
+            z-index: 1;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .download-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .file-icon {
+            font-size: 3em;
+            background: linear-gradient(135deg, #2E9E58, #00897b);
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(46, 158, 88, 0.3);
+        }
+
+        .file-info h3 {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: var(--dark-text);
+            margin-bottom: 5px;
+        }
+
+        .file-info p {
+            font-size: 0.9em;
+            color: var(--medium-gray);
+            margin: 0;
+        }
+
+        .file-metadata {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0 25px;
+            flex-wrap: wrap;
+        }
+
+        .metadata-item {
+            font-size: 0.85em;
+            color: var(--medium-gray);
+        }
+
+        .metadata-item strong {
+            color: var(--dark-text);
+            font-weight: 700;
+        }
+
+        .whats-included {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .whats-included h4 {
+            font-size: 1em;
+            font-weight: 800;
+            color: var(--dark-text);
+            margin-bottom: 15px;
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .included-item {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.85em;
+            color: var(--dark-text);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 3px solid var(--primary-green);
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 158, 88, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(46, 158, 88, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: rgba(47, 93, 168, 0.1);
+        }
+
+        /* ━━━━━ QUIZ SECTION ━━━━━ */
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-header h2 {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .quiz-header p {
+            font-size: 1.05em;
+            color: var(--medium-gray);
+        }
+
+        .quiz-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .question {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            color: var(--dark-text);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: rgba(47, 93, 168, 0.05);
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 600;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.success {
+            background: #d4edda;
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+        }
+
+        .quiz-feedback.error {
+            background: #f8d7da;
+            color: var(--primary-red);
+            border: 1px solid var(--primary-red);
+        }
+
+        /* ━━━━━ FAQ SECTION ━━━━━ */
+        .faq-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .faq-header h2 {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .accordion {
+            list-style: none;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 0;
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1.05em;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .accordion-header:hover {
+            color: var(--primary-blue);
+        }
+
+        .accordion-arrow {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-item.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            padding: 0 0 20px 0;
+        }
+
+        .accordion-text {
+            font-size: 0.95em;
+            color: var(--dark-text);
+            line-height: 1.7;
+        }
+
+        /* ━━━━━ QUICK REFERENCE ━━━━━ */
+        .reference-section {
+            background: linear-gradient(135deg, #e8f0ff 0%, #f0f8ff 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .reference-section h2 {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ━━━━━ FOOTER ━━━━━ */
+        .footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            position: relative;
+        }
+
+        .footer-left {
+            font-size: 0.95em;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        .follow-label {
+            font-size: 0.9em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link:hover {
+            background: var(--primary-blue);
+            transform: scale(1.1);
+            border-color: var(--primary-blue);
+        }
+
+        .footer-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            font-size: 0.9em;
+            cursor: help;
+            opacity: 0.7;
+        }
+
+        /* ━━━━━ RESPONSIVE ━━━━━ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+                padding: 20px;
+            }
+
+            .section {
+                padding: 30px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section-num {
+                width: 50px;
+                height: 50px;
+                font-size: 1.4em;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toc-container {
+                padding: 25px;
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .practice-section {
+                padding: 40px 20px;
+            }
+
+            .download-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-right {
+                align-items: center;
+            }
+
+            .footer-info {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .data-table {
+                font-size: 0.85em;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 10px;
+            }
+
+            .nav-logo {
+                font-size: 1.2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .toc-title {
+                font-size: 1.4em;
+            }
+
+            .section-title {
+                font-size: 1.1em;
+            }
+
+            .practice-header h2 {
+                font-size: 1.6em;
+            }
+
+            .quiz-header h2,
+            .faq-header h2 {
+                font-size: 1.5em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .navbar {
+                flex-direction: column;
+                min-height: auto;
+                gap: 10px;
+            }
+
+            .nav-links {
+                gap: 8px;
+                justify-content: center;
+            }
+        }
+
+        /* ━━━━━ ANIMATIONS ━━━━━ */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section, .card, .quiz-item {
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ━━━━━ MODAL STYLES ━━━━━ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            width: 95%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-header h2 {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: var(--medium-gray);
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-red);
+            transform: scale(1.2);
+        }
+
+        .sheet-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--light-gray);
+            padding-bottom: 0;
+        }
+
+        .sheet-tab {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95em;
+            color: var(--medium-gray);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            bottom: -2px;
+        }
+
+        .sheet-tab.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .sheet-tab:hover {
+            color: var(--primary-blue);
+        }
+
+        .sheet-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+
+        .sheet-preview-table th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .sheet-preview-table td {
+            border: 1px solid var(--light-gray);
+            padding: 10px 12px;
+            color: var(--dark-text);
+        }
+
+        .sheet-preview-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .sheet-preview-table tbody tr:hover {
+            background: rgba(47, 93, 168, 0.05);
+        }
+
+        .cell-highlight-green {
+            background: #d4edda;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .cell-highlight-red {
+            background: #f8d7da;
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+
+        .cell-highlight-yellow {
+            background: #fff3cd;
+            color: #856404;
+            font-weight: 600;
+        }
+
+        .cell-highlight-blue {
+            background: #cfe2ff;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .sheet-content {
+            display: none;
+        }
+
+        .sheet-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- ═══════ NAVIGATION BAR ═══════ -->
+    <nav class="navbar">
+        <div class="nav-logo">📊 Google Sheets Academy</div>
+        <ul class="nav-links">
+            <li><a href="#data-types">Data Types</a></li>
+            <li><a href="#formatting">Formatting</a></li>
+            <li><a href="#references">References</a></li>
+            <li><a href="#functions">Functions</a></li>
+            <li><a href="#practice">Practice</a></li>
+        </ul>
+        <div class="scroll-progress"></div>
+    </nav>
+
+    <!-- ═══════ HERO SECTION ═══════ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">📈</div>
+            <h1>Master Google Sheets — Complete Guide</h1>
+            <p>Learn Data Types, Formatting, Cell References & Essential Functions</p>
+            
+            <div class="hero-badges">
+                <span class="hero-badge">📋 9 Topics Covered</span>
+                <span class="hero-badge">✅ 50+ Examples</span>
+                <span class="hero-badge">⚡ Practical Skills</span>
+                <span class="hero-badge">🎓 Premium Content</span>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">Learning Topics</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Code Examples</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Data Types & Functions</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Practical Approach</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ TABLE OF CONTENTS ═══════ -->
+    <div class="toc-section">
+        <div class="toc-container">
+            <h2 class="toc-title">📋 Table of Contents</h2>
+            <div class="toc-grid">
+                <a href="#data-types" class="toc-item">
+                    <span class="toc-num">1</span>
+                    Data Types in Google Sheets
+                </a>
+                <a href="#formatting" class="toc-item">
+                    <span class="toc-num">2</span>
+                    Custom Number Formatting
+                </a>
+                <a href="#references" class="toc-item">
+                    <span class="toc-num">3</span>
+                    Cell References (Relative/Absolute)
+                </a>
+                <a href="#sum" class="toc-item">
+                    <span class="toc-num">4</span>
+                    SUM & SUMIF Functions
+                </a>
+                <a href="#sumifs" class="toc-item">
+                    <span class="toc-num">5</span>
+                    SUMIFS Function
+                </a>
+                <a href="#max-min" class="toc-item">
+                    <span class="toc-num">6</span>
+                    MAX, MIN & LARGE Functions
+                </a>
+                <a href="#count" class="toc-item">
+                    <span class="toc-num">7</span>
+                    COUNT & COUNTA Functions
+                </a>
+                <a href="#countif" class="toc-item">
+                    <span class="toc-num">8</span>
+                    COUNTIF & COUNTIFS Functions
+                </a>
+                <a href="#countunique" class="toc-item">
+                    <span class="toc-num">9</span>
+                    COUNTUNIQUE & COUNTBLANK
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ CONTENT SECTIONS ═══════ -->
+    <div class="content-wrapper">
+
+        <!-- SECTION 1: DATA TYPES -->
+        <section class="section sec-green" id="data-types">
+            <div class="section-header">
+                <div class="section-num" style="background: var(--primary-green); box-shadow: 0 4px 15px rgba(46, 158, 88, 0.3);">1</div>
+                <div>
+                    <h2 class="section-title" style="color: var(--primary-green);">Data Types in Google Sheets</h2>
+                    <p class="section-desc">Understanding how Google Sheets classifies and stores your data</p>
+                </div>
+            </div>
+
+            <p class="section-intro">Every cell in Google Sheets contains one of <strong>6 data types</strong>. Knowing the data type helps you write correct formulas, apply proper formatting, and avoid errors. Google Sheets automatically detects the data type when you type.</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">📝</div>
+                    <h3>1. Text (String)</h3>
+                    <p>Any combination of letters, numbers, symbols. Left-aligned by default. Examples: "Rahul", "Mumbai", "A101"</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔢</div>
+                    <h3>2. Number</h3>
+                    <p>Integers, decimals, negative numbers used in calculations. Right-aligned by default. Examples: 45000, 3.14, -500</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📅</div>
+                    <h3>3. Date & Time</h3>
+                    <p>Dates and times stored as serial numbers internally. Enables date arithmetic. Examples: 15/06/2025, 3:30 PM</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔘</div>
+                    <h3>4. Boolean</h3>
+                    <p>Logical values: only TRUE or FALSE. Used in conditions and formulas. Center-aligned by default.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">❌</div>
+                    <h3>5. Error</h3>
+                    <p>When a formula cannot compute a result. Each error code has a specific meaning. Examples: #DIV/0!, #N/A</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⬜</div>
+                    <h3>6. Empty/Blank</h3>
+                    <p>A cell with absolutely nothing in it. Treated as 0 in math, ignored in COUNT. A space " " is not empty!</p>
+                </div>
+            </div>
+
+            <div class="info-box tip">
+                <div class="info-icon">💡</div>
+                <div class="info-content">
+                    <strong>Quick Tip — Identify Data Types by Alignment</strong>
+                    <p><strong>Right-aligned</strong> = Number or Date. <strong>Left-aligned</strong> = Text or Error. <strong>Center-aligned</strong> = Boolean (TRUE/FALSE). This is the fastest way to spot data type problems!</p>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Error Code</th>
+                        <th>Meaning</th>
+                        <th>Common Cause</th>
+                        <th>How to Fix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#DIV/0!</td>
+                        <td>Division by zero</td>
+                        <td>=A1/B1 where B1 is 0 or empty</td>
+                        <td>=IFERROR(A1/B1,"Cannot divide")</td>
+                    </tr>
+                    <tr>
+                        <td>#VALUE!</td>
+                        <td>Wrong data type used</td>
+                        <td>=A1+B1 where A1 has text</td>
+                        <td>Check cell contains numbers, not text</td>
+                    </tr>
+                    <tr>
+                        <td>#REF!</td>
+                        <td>Invalid cell reference</td>
+                        <td>Referenced cell/row was deleted</td>
+                        <td>Fix formula reference manually</td>
+                    </tr>
+                    <tr>
+                        <td>#N/A</td>
+                        <td>Value not found</td>
+                        <td>VLOOKUP couldn't find value</td>
+                        <td>Wrap in IFERROR or check data</td>
+                    </tr>
+                    <tr>
+                        <td>#NAME?</td>
+                        <td>Function name wrong</td>
+                        <td>=SUMM() instead of =SUM()</td>
+                        <td>Check spelling of function name</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECTION 2: FORMATTING -->
+        <section class="section" id="formatting">
+            <div class="section-header">
+                <div class="section-num">2</div>
+                <div>
+                    <h2 class="section-title">Custom Number Formatting</h2>
+                    <p class="section-desc">Control exactly how numbers, dates, and text appear in cells</p>
+                </div>
+            </div>
+
+            <p class="section-intro">Custom formatting changes how a value <strong>looks</strong> without changing the actual stored value. The number 45000 can display as 45,000 · 45,000.00 · 45K — all the same number, different display!</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🔢</div>
+                    <h3>Plain Number</h3>
+                    <p><strong>45000</strong><br>Format: 0</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔢</div>
+                    <h3>With Comma</h3>
+                    <p><strong>45,000</strong><br>Format: #,##0</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3>Currency</h3>
+                    <p><strong>45,000.00</strong><br>Format: #,##0.00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Percentage</h3>
+                    <p><strong>0.75 → 75%</strong><br>Format: 0%</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔬</div>
+                    <h3>Scientific</h3>
+                    <p><strong>4.50E+04</strong><br>Format: 0.00E+00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📅</div>
+                    <h3>Date Format</h3>
+                    <p><strong>15/06/2025</strong><br>Format: DD/MM/YYYY</p>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Meaning</th>
+                        <th>Example Format</th>
+                        <th>45000 displays as</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td>Digit — shows 0 if no digit</td>
+                        <td>00000</td>
+                        <td>45000</td>
+                    </tr>
+                    <tr>
+                        <td>#</td>
+                        <td>Digit — shows nothing if no digit</td>
+                        <td>#,###</td>
+                        <td>45,000</td>
+                    </tr>
+                    <tr>
+                        <td>,</td>
+                        <td>Thousands separator</td>
+                        <td>#,##0</td>
+                        <td>45,000</td>
+                    </tr>
+                    <tr>
+                        <td>.</td>
+                        <td>Decimal point</td>
+                        <td>#,##0.00</td>
+                        <td>45,000.00</td>
+                    </tr>
+                    <tr>
+                        <td>%</td>
+                        <td>Multiply by 100 and add %</td>
+                        <td>0.00%</td>
+                        <td>4500000.00%</td>
+                    </tr>
+                    <tr>
+                        <td>E+</td>
+                        <td>Scientific notation</td>
+                        <td>0.00E+00</td>
+                        <td>4.50E+04</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box important">
+                <div class="info-icon">⌨️</div>
+                <div class="info-content">
+                    <strong>Quick Access — Windows Keyboard Shortcuts</strong>
+                    <p>Select cells → Press <strong>Ctrl+1</strong> to open Format dialog. Or: <strong>Ctrl+Shift+4</strong> for Currency, <strong>Ctrl+Shift+5</strong> for Percentage, <strong>Ctrl+Shift+6</strong> for Scientific notation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CELL REFERENCES -->
+        <section class="section sec-green" id="references">
+            <div class="section-header">
+                <div class="section-num" style="background: var(--primary-green);">3</div>
+                <div>
+                    <h2 class="section-title" style="color: var(--primary-green);">Cell References</h2>
+                    <p class="section-desc">Relative · Absolute · Mixed — the foundation of all formulas</p>
+                </div>
+            </div>
+
+            <p class="section-intro">A cell reference tells Google Sheets <strong>which cell to use</strong> in a formula. When you copy a formula, references can either <em>move with the formula</em> (relative) or <em>stay fixed</em> (absolute). This is one of the most important concepts in spreadsheets!</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Reference Type</th>
+                        <th>Syntax</th>
+                        <th>When Copied</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Relative</td>
+                        <td>A1</td>
+                        <td>Both row & column shift</td>
+                        <td>Standard formulas down a column</td>
+                    </tr>
+                    <tr>
+                        <td>Absolute (both)</td>
+                        <td>$A$1</td>
+                        <td>Nothing changes — fully fixed</td>
+                        <td>Fixed values like tax rate, exchange rate</td>
+                    </tr>
+                    <tr>
+                        <td>Mixed (col fixed)</td>
+                        <td>$A1</td>
+                        <td>Only row changes, column stays</td>
+                        <td>Same column, multiple rows</td>
+                    </tr>
+                    <tr>
+                        <td>Mixed (row fixed)</td>
+                        <td>A$1</td>
+                        <td>Only column changes, row stays</td>
+                        <td>Header row referenced from many rows</td>
+                    </tr>
+                    <tr>
+                        <td>Named Range</td>
+                        <td>GSTRate</td>
+                        <td>Always refers to named range</td>
+                        <td>Replace $A$1 with meaningful name</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box important">
+                <div class="info-icon">⌨️</div>
+                <div class="info-content">
+                    <strong>F4 Key — Toggle Reference Types Quickly</strong>
+                    <p>Click inside a cell reference in formula bar, then press <strong>F4</strong> repeatedly to cycle through: <strong>A1</strong> (Relative) → <strong>$A$1</strong> (Absolute) → <strong>A$1</strong> (Row fixed) → <strong>$A1</strong> (Column fixed) → back to A1</p>
+                </div>
+            </div>
+
+            <div class="code-box">
+                <code>
+Example: GST Calculation
+╔═════════════════════════════════╗
+║ Cell A1: 18% (GST Rate)          ║
+║ Cell B2-B10: Amounts             ║
+╚═════════════════════════════════╝
+
+✓ CORRECT: =B2*(1+$A$1)
+  (A1 stays fixed when copied down)
+
+✗ WRONG: =B2*(1+A1)
+  (A1 would become A2, A3... when copied)
+                </code>
+            </div>
+        </section>
+
+        <!-- SECTION 4: SUM FUNCTIONS -->
+        <section class="section" id="sum">
+            <div class="section-header">
+                <div class="section-num">4</div>
+                <div>
+                    <h2 class="section-title">SUM & SUMIF Functions</h2>
+                    <p class="section-desc">Add numbers — with or without conditions</p>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1.3em; font-weight: 800; color: var(--dark-text); margin: 25px 0 15px;">➕ SUM — Add Numbers Together</h3>
+            
+            <div class="code-box">
+                <code>
+=SUM(number1, [number2, ...])
+
+Adds all numbers in a range or list.
+Ignores text and blank cells automatically.
+The most-used function in Google Sheets.
+                </code>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Formula</th>
+                        <th>Result</th>
+                        <th>What It Does</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>=SUM(C2:C10)</td>
+                        <td>4,31,500</td>
+                        <td>Add all values from C2 to C10</td>
+                    </tr>
+                    <tr>
+                        <td>=SUM(C2,C4,C6)</td>
+                        <td>1,35,500</td>
+                        <td>Add specific individual cells only</td>
+                    </tr>
+                    <tr>
+                        <td>=SUM(C2:C4,C8:C10)</td>
+                        <td>2,86,500</td>
+                        <td>Add two separate ranges together</td>
+                    </tr>
+                    <tr>
+                        <td>=SUM(C:C)</td>
+                        <td>4,31,500</td>
+                        <td>Sum entire column (any new data auto-included)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="font-size: 1.3em; font-weight: 800; color: var(--dark-text); margin: 25px 0 15px;">🎯 SUMIF — Sum with ONE Condition</h3>
+
+            <div class="code-box">
+                <code>
+=SUMIF(range, criteria, [sum_range])
+
+range = cells to check the condition against
+criteria = the condition to match
+sum_range = cells to sum (if different from range)
+                </code>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Criteria Type</th>
+                        <th>Example Formula</th>
+                        <th>What it Does</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Exact text</td>
+                        <td>=SUMIF(A2:A10,"North",C2:C10)</td>
+                        <td>Sum sales where Region = "North"</td>
+                    </tr>
+                    <tr>
+                        <td>Exact number</td>
+                        <td>=SUMIF(C2:C10,50000,C2:C10)</td>
+                        <td>Sum values that equal exactly 50000</td>
+                    </tr>
+                    <tr>
+                        <td>Greater than</td>
+                        <td>=SUMIF(C2:C10,">45000",C2:C10)</td>
+                        <td>Sum sales greater than 45,000</td>
+                    </tr>
+                    <tr>
+                        <td>Less than</td>
+                        <td>=SUMIF(C2:C10,"<40000",C2:C10)</td>
+                        <td>Sum sales less than 40,000</td>
+                    </tr>
+                    <tr>
+                        <td>Not equal</td>
+                        <td>=SUMIF(A2:A10,"<>North",C2:C10)</td>
+                        <td>Sum sales NOT from North</td>
+                    </tr>
+                    <tr>
+                        <td>Wildcard *</td>
+                        <td>=SUMIF(A2:A10,"*th",C2:C10)</td>
+                        <td>Sum where region ends with "th"</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECTION 5: SUMIFS -->
+        <section class="section" id="sumifs">
+            <div class="section-header">
+                <div class="section-num">5</div>
+                <div>
+                    <h2 class="section-title">SUMIFS Function</h2>
+                    <p class="section-desc">Sum with MULTIPLE conditions</p>
+                </div>
+            </div>
+
+            <p class="section-intro"><strong>SUMIFS</strong> is like SUMIF but allows you to check <strong>multiple conditions</strong> at the same time. Perfect for complex filtering scenarios where you need AND logic (all conditions must be TRUE).</p>
+
+            <div class="code-box">
+                <code>
+=SUMIFS(sum_range, 
+        criteria_range1, criteria1,
+        criteria_range2, criteria2,
+        ...)
+
+sum_range = cells to sum
+criteria_range = cells to check condition
+criteria = the condition to match
+                </code>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Formula</th>
+                        <th>Conditions</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>=SUMIFS(C2:C10,A2:A10,"North",B2:B10,"January")</td>
+                        <td>Region=North AND Month=January</td>
+                        <td>45,000</td>
+                    </tr>
+                    <tr>
+                        <td>=SUMIFS(C2:C10,C2:C10,">40000",A2:A10,"North")</td>
+                        <td>Sales>40000 AND Region=North</td>
+                        <td>1,43,000</td>
+                    </tr>
+                    <tr>
+                        <td>=SUMIFS(D:D,A:A,"Active",B:B,"2025")</td>
+                        <td>Status=Active AND Year=2025</td>
+                        <td>Sum of all matching rows</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box warning">
+                <div class="info-icon">⚠️</div>
+                <div class="info-content">
+                    <strong>SUMIFS vs SUMIF</strong>
+                    <p><strong>SUMIF</strong> = One condition. <strong>SUMIFS</strong> = Multiple conditions (AND logic). If you need OR logic (either condition), use <strong>SUMIF</strong> multiple times and add them: =SUMIF(...)+SUMIF(...)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: MAX, MIN, LARGE -->
+        <section class="section" id="max-min">
+            <div class="section-header">
+                <div class="section-num">6</div>
+                <div>
+                    <h2 class="section-title">MAX, MIN & LARGE Functions</h2>
+                    <p class="section-desc">Find highest, lowest, and ranking values</p>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3>MAX()</h3>
+                    <p><strong>Highest value</strong><br>=MAX(A1:A10)<br>Ignores text and blank cells</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📉</div>
+                    <h3>MIN()</h3>
+                    <p><strong>Lowest value</strong><br>=MIN(A1:A10)<br>Ignores text and blank cells</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏅</div>
+                    <h3>LARGE()</h3>
+                    <p><strong>Nth largest value</strong><br>=LARGE(A1:A10,2)<br>Gets 2nd highest value</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🥉</div>
+                    <h3>SMALL()</h3>
+                    <p><strong>Nth smallest value</strong><br>=SMALL(A1:A10,2)<br>Gets 2nd lowest value</p>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>Syntax</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MAX</td>
+                        <td>=MAX(range)</td>
+                        <td>=MAX(50,75,100,25)</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>MIN</td>
+                        <td>=MIN(range)</td>
+                        <td>=MIN(50,75,100,25)</td>
+                        <td>25</td>
+                    </tr>
+                    <tr>
+                        <td>LARGE</td>
+                        <td>=LARGE(range,k)</td>
+                        <td>=LARGE(A1:A10,3)</td>
+                        <td>3rd highest</td>
+                    </tr>
+                    <tr>
+                        <td>SMALL</td>
+                        <td>=SMALL(range,k)</td>
+                        <td>=SMALL(A1:A10,2)</td>
+                        <td>2nd lowest</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECTION 7: COUNT FUNCTIONS -->
+        <section class="section" id="count">
+            <div class="section-header">
+                <div class="section-num">7</div>
+                <div>
+                    <h2 class="section-title">COUNT & COUNTA Functions</h2>
+                    <p class="section-desc">Count cells with specific criteria</p>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🔢</div>
+                    <h3>COUNT()</h3>
+                    <p><strong>Counts NUMBERS only</strong><br>=COUNT(A1:A10)<br>Ignores text, blanks, booleans</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📝</div>
+                    <h3>COUNTA()</h3>
+                    <p><strong>Counts non-empty cells</strong><br>=COUNTA(A1:A10)<br>Counts anything that isn't blank</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⬜</div>
+                    <h3>COUNTBLANK()</h3>
+                    <p><strong>Counts EMPTY cells</strong><br>=COUNTBLANK(A1:A10)<br>Only counts completely blank cells</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✅</div>
+                    <h3>COUNTUNIQUE()</h3>
+                    <p><strong>Counts UNIQUE values</strong><br>=COUNTUNIQUE(A1:A10)<br>Counts distinct values only once</p>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>Description</th>
+                        <th>Example Data: 10, "Text", 20, , 30, 10</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>COUNT()</td>
+                        <td>Numbers only</td>
+                        <td>=COUNT(range)</td>
+                        <td>3 (10, 20, 30)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTA()</td>
+                        <td>Non-empty cells</td>
+                        <td>=COUNTA(range)</td>
+                        <td>5 (everything except blank)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTBLANK()</td>
+                        <td>Empty cells</td>
+                        <td>=COUNTBLANK(range)</td>
+                        <td>1 (the blank cell)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTUNIQUE()</td>
+                        <td>Unique values</td>
+                        <td>=COUNTUNIQUE(range)</td>
+                        <td>4 (10 appears once, 20, 30, "Text")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECTION 8: COUNTIF -->
+        <section class="section" id="countif">
+            <div class="section-header">
+                <div class="section-num">8</div>
+                <div>
+                    <h2 class="section-title">COUNTIF & COUNTIFS Functions</h2>
+                    <p class="section-desc">Count cells that match specific conditions</p>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1.3em; font-weight: 800; color: var(--dark-text); margin: 25px 0 15px;">🎯 COUNTIF — Count with ONE Condition</h3>
+
+            <div class="code-box">
+                <code>
+=COUNTIF(range, criteria)
+
+range = cells to check
+criteria = the condition to match
+
+Examples:
+=COUNTIF(A1:A10,"North")
+=COUNTIF(B1:B10,">50")
+=COUNTIF(C1:C10,"*Blue*")
+                </code>
+            </div>
+
+            <h3 style="font-size: 1.3em; font-weight: 800; color: var(--dark-text); margin: 25px 0 15px;">🎯🎯 COUNTIFS — Count with MULTIPLE Conditions</h3>
+
+            <div class="code-box">
+                <code>
+=COUNTIFS(range1, criteria1,
+          range2, criteria2,
+          ...)
+
+Examples:
+=COUNTIFS(A1:A10,"North",B1:B10,"January")
+=COUNTIFS(C1:C10,">50",D1:D10,"Active")
+                </code>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>Formula</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>COUNTIF</td>
+                        <td>=COUNTIF(A2:A10,"North")</td>
+                        <td>3 (rows with "North")</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTIF</td>
+                        <td>=COUNTIF(C2:C10,">45000")</td>
+                        <td>6 (sales greater than 45,000)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTIFS</td>
+                        <td>=COUNTIFS(A2:A10,"North",B2:B10,"January")</td>
+                        <td>1 (North region in January)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTIFS</td>
+                        <td>=COUNTIFS(C2:C10,">40000",A2:A10,"North")</td>
+                        <td>2 (sales>40k AND North region)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box important">
+                <div class="info-icon">💡</div>
+                <div class="info-content">
+                    <strong>Wildcard Characters in COUNTIF</strong>
+                    <p><strong>*</strong> = any characters. Example: =COUNTIF(A:A,"*Blue*") counts cells containing "Blue". <strong>?</strong> = exactly one character. Example: =COUNTIF(A:A,"A?C") matches "ABC", "ADC", etc.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: COUNTUNIQUE -->
+        <section class="section" id="countunique">
+            <div class="section-header">
+                <div class="section-num">9</div>
+                <div>
+                    <h2 class="section-title">COUNTUNIQUE & COUNTBLANK</h2>
+                    <p class="section-desc">Advanced counting functions</p>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">✨</div>
+                    <h3>COUNTUNIQUE()</h3>
+                    <p>Counts how many unique/distinct values exist in a range. Ignores duplicates. Unique to Google Sheets (not in Excel).</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⬜</div>
+                    <h3>COUNTBLANK()</h3>
+                    <p>Counts completely empty cells in a range. A cell with a space " " is NOT blank. Useful for data quality checks.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔍</div>
+                    <h3>Real-World Use</h3>
+                    <p>Use COUNTUNIQUE to check how many different customers, products, or cities exist. Use COUNTBLANK to find incomplete data.</p>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>Example Data</th>
+                        <th>Formula</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>COUNTUNIQUE()</td>
+                        <td>Apple, Banana, Apple, Cherry, Banana</td>
+                        <td>=COUNTUNIQUE(A1:A5)</td>
+                        <td>3 (Apple, Banana, Cherry)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTUNIQUE()</td>
+                        <td>10, 20, 10, 30, 20, 10</td>
+                        <td>=COUNTUNIQUE(B1:B6)</td>
+                        <td>3 (10, 20, 30)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTBLANK()</td>
+                        <td>Name, , Email, , Phone</td>
+                        <td>=COUNTBLANK(C1:C5)</td>
+                        <td>2 (two empty cells)</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTBLANK()</td>
+                        <td>Used to find incomplete rows</td>
+                        <td>=COUNTBLANK(D1:D100)</td>
+                        <td>Shows how many missing values</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box tip">
+                <div class="info-icon">💡</div>
+                <div class="info-content">
+                    <strong>Data Quality Check</strong>
+                    <p>Use this formula to find incomplete data: <strong>=COUNTBLANK(A2:Z1000)</strong> tells you total empty cells. Combine with COUNTA to calculate completion percentage!</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ═══════ PRACTICE FILES SECTION ═══════ -->
+    <section class="practice-section">
+        <div class="practice-header">
+            <span class="practice-badge">📥 DOWNLOAD & PRACTICE</span>
+            <h2>Practice Files — Learn by Doing</h2>
+            <p>Download ready-made spreadsheets with exercises and answers. Perfect for reinforcing your learning with real-world examples.</p>
+        </div>
+
+        <div class="download-card">
+            <div class="download-header">
+                <div class="file-icon">📊</div>
+                <div class="file-info">
+                    <h3>Google Sheets Complete Practice Pack</h3>
+                    <p>Comprehensive exercises covering all topics in this guide</p>
+                </div>
+            </div>
+
+            <div class="file-metadata">
+                <span class="metadata-item"><strong>Format:</strong> Excel (.xlsx)</span>
+                <span class="metadata-item"><strong>Sheets:</strong> 5 practice worksheets</span>
+                <span class="metadata-item"><strong>Tasks:</strong> 25+ exercises</span>
+                <span class="metadata-item"><strong>Level:</strong> Beginner to Intermediate</span>
+            </div>
+
+            <div class="whats-included">
+                <h4>✅ What's Included:</h4>
+                <div class="included-grid">
+                    <div class="included-item">📝 Data Type Examples</div>
+                    <div class="included-item">🎨 Formatting Templates</div>
+                    <div class="included-item">🔗 Reference Exercises</div>
+                    <div class="included-item">➕ SUM & SUMIF Practice</div>
+                    <div class="included-item">🎯 COUNTIF Scenarios</div>
+                    <div class="included-item">📊 Real Data Sets</div>
+                    <div class="included-item">✍️ Answer Key</div>
+                    <div class="included-item">💡 Tips & Tricks</div>
+                </div>
+            </div>
+
+            <div class="download-buttons">
+                <button class="btn btn-primary" onclick="downloadCSV()">
+                    📥 Download Practice File (CSV)
+                </button>
+                <button class="btn btn-outline" onclick="toggleSheetPreview()">
+                    👁️ Preview Sheets
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ QUIZ SECTION ═══════ -->
+    <div class="content-wrapper">
+        <section class="quiz-section">
+            <div class="quiz-header">
+                <h2>🎓 Test Your Knowledge</h2>
+                <p>Answer these questions to check your understanding of the concepts covered</p>
+            </div>
+
+            <div id="quizContainer"></div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" onclick="resetQuiz()">
+                    🔄 Reset Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- ═══════ FAQ SECTION ═══════ -->
+        <section class="faq-section">
+            <div class="faq-header">
+                <h2>❓ Frequently Asked Questions</h2>
+            </div>
+
+            <ul class="accordion" id="faqContainer"></ul>
+        </section>
+
+        <!-- ═══════ QUICK REFERENCE ═══════ -->
+        <section class="reference-section">
+            <h2>⚡ Quick Reference Cheat Sheet</h2>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>Syntax</th>
+                        <th>Description</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SUM</td>
+                        <td>=SUM(range)</td>
+                        <td>Add numbers</td>
+                        <td>Calculate totals</td>
+                    </tr>
+                    <tr>
+                        <td>SUMIF</td>
+                        <td>=SUMIF(range,criteria,sum_range)</td>
+                        <td>Add with condition</td>
+                        <td>Conditional sum</td>
+                    </tr>
+                    <tr>
+                        <td>SUMIFS</td>
+                        <td>=SUMIFS(sum_range,range1,criteria1,...)</td>
+                        <td>Add with multiple conditions</td>
+                        <td>Complex filtering</td>
+                    </tr>
+                    <tr>
+                        <td>COUNT</td>
+                        <td>=COUNT(range)</td>
+                        <td>Count numbers</td>
+                        <td>Count numeric values</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTA</td>
+                        <td>=COUNTA(range)</td>
+                        <td>Count non-empty cells</td>
+                        <td>Count all entries</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTIF</td>
+                        <td>=COUNTIF(range,criteria)</td>
+                        <td>Count with condition</td>
+                        <td>Conditional count</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTIFS</td>
+                        <td>=COUNTIFS(range1,criteria1,...)</td>
+                        <td>Count multiple conditions</td>
+                        <td>Complex counting</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTUNIQUE</td>
+                        <td>=COUNTUNIQUE(range)</td>
+                        <td>Count distinct values</td>
+                        <td>Unique entries</td>
+                    </tr>
+                    <tr>
+                        <td>COUNTBLANK</td>
+                        <td>=COUNTBLANK(range)</td>
+                        <td>Count empty cells</td>
+                        <td>Find incomplete data</td>
+                    </tr>
+                    <tr>
+                        <td>MAX</td>
+                        <td>=MAX(range)</td>
+                        <td>Highest value</td>
+                        <td>Find maximum</td>
+                    </tr>
+                    <tr>
+                        <td>MIN</td>
+                        <td>=MIN(range)</td>
+                        <td>Lowest value</td>
+                        <td>Find minimum</td>
+                    </tr>
+                    <tr>
+                        <td>LARGE</td>
+                        <td>=LARGE(range,k)</td>
+                        <td>Nth largest</td>
+                        <td>Top rankings</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="footer">
+        <div class="footer-left">
+            © 2026 All rights reserved by Data Explore
+        </div>
+        <div class="footer-right">
+            <span class="follow-label">Follow Us</span>
+            <ul class="social-links">
+                <li><a href="https://www.facebook.com/profile.php?id=61587418725142" class="social-link" target="_blank" title="Facebook">f</a></li>
+                <li><a href="https://www.linkedin.com/in/prosenjitbappii/" class="social-link" target="_blank" title="LinkedIn">in</a></li>
+                <li><a href="https://www.youtube.com/@dataexplore_prosenjit" class="social-link" target="_blank" title="YouTube">▶</a></li>
+            </ul>
+        </div>
+        <div class="footer-info" title="Information">ℹ</div>
+    </footer>
+
+    <!-- ═══════ SCRIPTS ═══════ -->
+    <script>
+        // ━━━━━ SCROLL PROGRESS BAR ━━━━━
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.querySelector('.scroll-progress').style.width = scrollPercent + '%';
+        });
+
+        // ━━━━━ QUIZ DATA ━━━━━
+        const quizData = [
+            {
+                question: "Which data type is automatically right-aligned in Google Sheets?",
+                options: ["A) Text", "B) Number", "C) Boolean", "D) Error"],
+                correct: 1,
+                explanation: "Numbers and Dates are right-aligned by default. Text is left-aligned, and Boolean is center-aligned."
+            },
+            {
+                question: "What does the $ symbol do in a cell reference like $A$1?",
+                options: ["A) Formats as currency", "B) Makes the reference absolute (fixed)", "C) Multiplies the value", "D) Nothing special"],
+                correct: 1,
+                explanation: "The $ symbols lock the row and column. $A$1 won't change when you copy the formula, whereas A1 (relative) will change."
+            },
+            {
+                question: "Which function would you use to sum only values greater than 50000?",
+                options: ["A) SUM()", "B) COUNT()", "C) SUMIF()", "D) MAX()"],
+                correct: 2,
+                explanation: "SUMIF allows you to sum based on a condition. SUM adds all values, COUNT counts them, and MAX finds the highest."
+            },
+            {
+                question: "What's the difference between COUNT() and COUNTA()?",
+                options: ["A) No difference", "B) COUNT counts numbers, COUNTA counts non-empty cells", "C) COUNT is for Google Sheets, COUNTA is for Excel", "D) COUNT counts formulas, COUNTA counts values"],
+                correct: 1,
+                explanation: "COUNT counts only numeric values. COUNTA counts any non-empty cell (numbers, text, booleans, etc.)."
+            },
+            {
+                question: "How many conditions can SUMIF handle?",
+                options: ["A) One condition", "B) Two conditions", "C) Three conditions", "D) Unlimited"],
+                correct: 0,
+                explanation: "SUMIF handles one condition. For multiple conditions, use SUMIFS instead."
+            }
+        ];
+
+        // ━━━━━ QUIZ RENDER ━━━━━
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quizContainer');
+            quizContainer.innerHTML = '';
+
+            quizData.forEach((q, index) => {
+                const quizItem = document.createElement('div');
+                quizItem.className = 'quiz-item';
+                quizItem.innerHTML = `
+                    <div class="question">Q${index + 1}: ${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((opt, optIndex) => `
+                            <button class="option" onclick="checkAnswer(${index}, ${optIndex})">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="quiz-feedback" id="feedback-${index}"></div>
+                `;
+                quizContainer.appendChild(quizItem);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedIndex) {
+            const question = quizData[questionIndex];
+            const feedbackEl = document.getElementById(`feedback-${questionIndex}`);
+            const buttons = document.querySelectorAll(`.quiz-item:nth-of-type(${questionIndex + 1}) .option`);
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.add('disabled');
+                if (idx === question.correct) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                feedbackEl.className = 'quiz-feedback show success';
+                feedbackEl.innerHTML = `✅ <strong>Correct!</strong> ${question.explanation}`;
+            } else {
+                feedbackEl.className = 'quiz-feedback show error';
+                feedbackEl.innerHTML = `❌ <strong>Not quite right!</strong> ${question.explanation}`;
+                buttons[question.correct].style.borderColor = 'var(--primary-green)';
+                buttons[question.correct].style.background = '#d4edda';
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+        }
+
+        // ━━━━━ FAQ DATA ━━━━━
+        const faqData = [
+            {
+                q: "What's the difference between absolute and relative references?",
+                a: "Relative references (A1) change when copied, while absolute references ($A$1) stay fixed. Use absolute for constants like tax rates or exchange rates."
+            },
+            {
+                q: "Can I combine SUMIF with other functions?",
+                a: "Yes! You can nest functions like =SUMIF(A:A,\"North\",B:B)+SUMIF(A:A,\"South\",B:B) to add results from multiple SUMIFs."
+            },
+            {
+                q: "How do I count unique values with a condition?",
+                a: "Use COUNTIFS to count occurrences or combine SUMPRODUCT with COUNTIF for more complex unique counting with conditions."
+            },
+            {
+                q: "What happens if I use COUNTIF with a range that's empty?",
+                a: "COUNTIF will return 0. It won't cause an error. This is useful for checking if data exists before running other formulas."
+            },
+            {
+                q: "Can I use wildcards in all Google Sheets functions?",
+                a: "No. Wildcards (* and ?) work in text-based functions like COUNTIF, SUMIF, and MATCH, but not in numeric functions like SUM or COUNT."
+            },
+            {
+                q: "How do I handle errors in my formulas?",
+                a: "Use IFERROR to wrap your formula: =IFERROR(A1/B1,\"Error\"). It will show your custom message instead of the error code."
+            },
+            {
+                q: "Is COUNTUNIQUE only in Google Sheets?",
+                a: "Yes, COUNTUNIQUE is unique to Google Sheets. In Excel, use SUMPRODUCT(1/COUNTIF()) or other workarounds for unique counts."
+            }
+        ];
+
+        function renderFAQ() {
+            const faqContainer = document.getElementById('faqContainer');
+            faqContainer.innerHTML = faqData.map((item, idx) => `
+                <li class="accordion-item" onclick="toggleAccordion(${idx})">
+                    <button class="accordion-header">
+                        <span>${item.q}</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="accordion-text">${item.a}</p>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        function toggleAccordion(index) {
+            const items = document.querySelectorAll('.accordion-item');
+            items.forEach((item, idx) => {
+                if (idx === index) {
+                    item.classList.toggle('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // ━━━━━ CSV DOWNLOAD ━━━━━
+        function downloadCSV() {
+            const csvContent = `Sheet,Topic,Exercise,Instructions,Answer Key
+Practice 1,Data Types,Identify Types,"Column A has: 100, 'Text', 3/15/2025, TRUE, Error, empty. Identify each type.","Text, Number, Date, Boolean, Error, Empty"
+Practice 2,Formatting,Currency Format,"Format range B2:B10 as currency with 2 decimals","Use Format > Number > Currency"
+Practice 3,Cell References,Absolute Reference,"Use A1 rate (18%) to calculate GST on all amounts in column B. Ensure rate stays fixed.","=B2*(1+$A$1) for B2 and copy down"
+Practice 4,SUM Functions,Calculate Totals,"Sum sales from Jan, Feb, Mar in column C (rows 2-10)","=SUM(C2:C10) = 4,31,500"
+Practice 5,SUMIF,Region Wise Sum,"Sum sales only for North region from the data","=SUMIF(A2:A10,\"North\",C2:C10) = 1,43,000"
+Practice 6,SUMIFS,Multi Condition,"Sum sales for North region in January only","=SUMIFS(C2:C10,A2:A10,\"North\",B2:B10,\"January\")"
+Practice 7,COUNT,Count Numbers,"How many numeric values are in range A1:A20?","=COUNT(A1:A20)"
+Practice 8,COUNTIF,Count with Criteria,"Count how many times 'Active' appears in status column","=COUNTIF(D:D,\"Active\")"
+Practice 9,COUNTUNIQUE,Unique Values,"Count how many different product names in column A","=COUNTUNIQUE(A2:A100)"
+Practice 10,COUNTBLANK,Missing Data,"Find how many cells are empty in range B1:B50","=COUNTBLANK(B1:B50)"
+Answer Key,All Topics,Review,All solutions provided above,Complete all 10 exercises`;
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Google_Sheets_Practice_Pack.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            showToast('✅ Practice file downloaded successfully!');
+        }
+
+        function toggleSheetPreview() {
+            alert('📊 Preview Coming Soon!\n\nPreview includes:\n✅ Data Types Examples\n✅ Formatting Templates\n✅ SUM & SUMIF Exercises\n✅ COUNT Functions Practice\n✅ Complete Answer Key');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--primary-green);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 10px;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(46, 158, 88, 0.3);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ━━━━━ INITIALIZE ━━━━━
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderFAQ();
+        });
+    </script>
+</body>
+</html>
